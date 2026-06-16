@@ -1,0 +1,546 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', 'Roboto', 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+}
+
+.App {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* Main Header */
+h1 {
+  text-align: center;
+  color: white;
+  margin-bottom: 30px;
+  font-size: 2.5em;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+  font-weight: 600;
+}
+
+/* Tabs Container - FIXED to be visible */
+.tabs {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 30px;
+  justify-content: center;
+  flex-wrap: wrap;
+  background: white;
+  padding: 15px;
+  border-radius: 50px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.tabs button {
+  padding: 12px 30px;
+  font-size: 16px;
+  font-weight: 600;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background: #f0f0f0;
+  color: #333;
+}
+
+.tabs button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.tabs button.active {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+/* Content Area */
+.content {
+  background: white;
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+  animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Form Containers */
+.form-container {
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  padding: 30px;
+  border-radius: 15px;
+  margin-bottom: 30px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.form-container h2, .form-container h3, .form-container h4 {
+  color: #333;
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+
+.form-container h4 {
+  color: #667eea;
+  margin-top: 15px;
+  border-left: 4px solid #667eea;
+  padding-left: 10px;
+}
+
+form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  align-items: flex-end;
+}
+
+form input, form select {
+  flex: 1;
+  min-width: 200px;
+  padding: 12px 15px;
+  border: 2px solid #e0e0e0;
+  border-radius: 10px;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  background: white;
+}
+
+form input:focus, form select:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+form button {
+  padding: 12px 25px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+form button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+/* Data Tables */
+.data-table {
+  overflow-x: auto;
+  margin-top: 20px;
+}
+
+.data-table h3 {
+  margin-bottom: 20px;
+  color: #333;
+  font-size: 1.3em;
+  border-left: 4px solid #667eea;
+  padding-left: 15px;
+}
+
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: white;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+}
+
+th {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 15px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+td {
+  padding: 12px 15px;
+  border-bottom: 1px solid #f0f0f0;
+  color: #555;
+}
+
+tr:hover {
+  background: #f8f9ff;
+  transition: all 0.3s ease;
+}
+
+/* Action Buttons in Tables */
+td button {
+  padding: 6px 12px;
+  margin: 0 5px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+td button:first-child {
+  background: #4CAF50;
+  color: white;
+}
+
+td button:first-child:hover {
+  background: #45a049;
+  transform: scale(1.05);
+}
+
+td button:last-child {
+  background: #f44336;
+  color: white;
+}
+
+td button:last-child:hover {
+  background: #da190b;
+  transform: scale(1.05);
+}
+
+/* Cancel Button */
+form button[type="button"] {
+  background: #95a5a6;
+}
+
+form button[type="button"]:hover {
+  background: #7f8c8d;
+}
+
+/* Course Cards */
+.course-card {
+  background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+  padding: 20px;
+  margin: 15px 0;
+  border-radius: 12px;
+  border-left: 4px solid #667eea;
+  transition: all 0.3s ease;
+}
+
+.course-card:hover {
+  transform: translateX(5px);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.course-card h3 {
+  color: #667eea;
+  margin-bottom: 10px;
+}
+
+.course-card ul {
+  margin-top: 10px;
+  margin-left: 20px;
+}
+
+.course-card li {
+  color: #555;
+  padding: 5px 0;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .App {
+    padding: 10px;
+  }
+  
+  .tabs button {
+    padding: 8px 20px;
+    font-size: 14px;
+  }
+  
+  .content {
+    padding: 20px;
+  }
+  
+  form input, form select {
+    min-width: 100%;
+  }
+  
+  th, td {
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+  
+  td button {
+    padding: 4px 8px;
+    font-size: 10px;
+  }
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #667eea;
+}
+
+/* Loading Animation */
+.loading {
+  text-align: center;
+  padding: 50px;
+  color: #667eea;
+  font-size: 18px;
+}
+
+/* Success/Error Messages */
+.success-message {
+  background: #4CAF50;
+  color: white;
+  padding: 10px;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+.error-message {
+  background: #f44336;
+  color: white;
+  padding: 10px;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+/* Department Badge */
+.department-badge {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  display: inline-block;
+}
+
+/* Address Block */
+.address-block {
+  font-size: 12px;
+  line-height: 1.4;
+  color: #666;
+}
+
+/* Styled Select Dropdowns */
+.styled-select {
+  flex: 1;
+  min-width: 200px;
+  padding: 12px 15px;
+  border: 2px solid #e0e0e0;
+  border-radius: 10px;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  background: white;
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238E2DE2' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 15px center;
+  background-size: 16px;
+}
+
+.styled-select:hover {
+  border-color: #8E2DE2;
+}
+
+.styled-select:focus {
+  outline: none;
+  border-color: #8E2DE2;
+  box-shadow: 0 0 0 3px rgba(142, 45, 226, 0.1);
+}
+
+/* Empty State Styling */
+.empty-state {
+  text-align: center;
+  padding: 40px;
+  background: #f8f0ff;
+  border-radius: 10px;
+  color: #8E2DE2;
+  font-size: 16px;
+  margin: 20px 0;
+}
+
+/* View Courses Section */
+.view-courses-section {
+  margin-top: 20px;
+  padding: 15px;
+  background: #f8f0ff;
+  border-radius: 10px;
+}
+
+.view-courses-section h4 {
+  color: #8E2DE2;
+  margin-bottom: 15px;
+}
+
+/* View Courses Section - Improved Design */
+.view-courses-selection {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 25px;
+  padding: 20px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.view-courses-selection select {
+  flex: 2;
+  min-width: 280px;
+  padding: 12px 15px;
+  border: 2px solid #e0e0e0;
+  border-radius: 10px;
+  font-size: 14px;
+  background: white;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.view-courses-selection select:hover {
+  border-color: #8E2DE2;
+}
+
+.view-courses-selection select:focus {
+  outline: none;
+  border-color: #8E2DE2;
+  box-shadow: 0 0 0 3px rgba(142, 45, 226, 0.1);
+}
+
+.view-courses-selection button {
+  flex: 1;
+  min-width: 200px;
+  padding: 12px 25px;
+  background: linear-gradient(135deg, #8E2DE2 0%, #4A00E0 100%);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.view-courses-selection button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(142, 45, 226, 0.4);
+}
+
+/* Student Courses Result Section */
+.student-courses-result {
+  margin-top: 20px;
+  animation: fadeIn 0.3s ease;
+}
+
+.result-header {
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #e1bee7;
+}
+
+.result-header h4 {
+  color: #333;
+  font-size: 1.1em;
+}
+
+.student-name {
+  color: #8E2DE2;
+  font-weight: bold;
+  font-size: 1.1em;
+}
+
+.credits-badge {
+  background: linear-gradient(135deg, #8E2DE2 0%, #4A00E0 100%);
+  color: white;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  display: inline-block;
+}
+
+.cancel-btn {
+  background: #f44336 !important;
+}
+
+.cancel-btn:hover {
+  background: #da190b !important;
+}
+
+/* Empty Courses State */
+.empty-courses {
+  text-align: center;
+  padding: 50px 20px;
+  background: linear-gradient(135deg, #f3e8ff 0%, #e1bee7 100%);
+  border-radius: 15px;
+  margin-top: 20px;
+}
+
+.empty-icon {
+  font-size: 48px;
+  margin-bottom: 15px;
+}
+
+.empty-courses p {
+  color: #333;
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+
+.empty-courses small {
+  color: #666;
+  font-size: 13px;
+}
+
+/* Courses Table */
+.courses-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.courses-table td strong {
+  color: #8E2DE2;
+}
+
+/* Responsive Design for View Section */
+@media (max-width: 768px) {
+  .view-courses-selection {
+    flex-direction: column;
+  }
+  
+  .view-courses-selection select,
+  .view-courses-selection button {
+    width: 100%;
+  }
+}
